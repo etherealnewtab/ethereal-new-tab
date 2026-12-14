@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethereal New Tab — Liquid Glass Start Page for Chromium</title>
+  <meta name="description" content="Ethereal New Tab is a Liquid Glass New Tab extension for Chrome, Edge, Brave, and Arc with custom themes, adaptive tinting, wallpapers, and a draggable app dock." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-top: #09040e;
+      --bg-mid: #160724;
+      --bg-bot: #050208;
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-strong: rgba(255, 255, 255, 0.085);
+      --border: rgba(235, 194, 255, 0.22);
+      --text-main: #faf1ff;
+      --text-muted: #ceb9df;
+      --accent: #e8b8ff;
+      --accent-strong: #c874ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(168, 72, 245, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 82% 16%, rgba(102, 168, 255, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 22px 64px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 64px 12px 44px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 184, 255, 0.35);
+      background: rgba(232, 184, 255, 0.10);
+      font-size: 12.5px;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 auto 16px;
+      max-width: 720px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ffffff 10%, #f1ccff 58%, #b9a4ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      margin: 0 auto 28px;
+      max-width: 640px;
+      font-size: 17px;
+      color: var(--text-muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f3ceff, #c985ff);
+      color: #160722;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 10px 28px rgba(190, 108, 255, 0.32);
+    }
+
+    .btn-primary:hover {
+      text-decoration: none;
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .btn-secondary:hover {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      margin: 56px 0 10px;
+      font-size: 28px;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      margin: 0 auto 28px;
+      max-width: 620px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .plan-card {
+      padding: 28px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-beyond {
+      background: linear-gradient(155deg, rgba(168, 72, 245, 0.16), rgba(15, 7, 25, 0.72));
+      border: 1.5px solid rgba(232, 184, 255, 0.55);
+      box-shadow: 0 18px 44px rgba(145, 58, 224, 0.22);
+    }
+
+    .plan-name {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .plan-price {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 4px 0 6px;
+      color: var(--accent);
+    }
+
+    .plan-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .plan-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #efe2fa;
+      font-size: 14.5px;
+      flex: 1;
+    }
+
+    .plan-list li {
+      margin-bottom: 8px;
+    }
+
+    .info-box {
+      margin-top: 44px;
+      padding: 26px 28px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .info-box h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .info-box p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: #eadcf5;
+    }
+
+    .footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        border-radius: 18px;
+        flex-wrap: wrap;
+      }
+      .hero {
+        padding-top: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="./" class="brand">
+        <img src="favicon.png" alt="Ethereal New Tab Icon" />
+        <span>Ethereal New Tab</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:etherealnewtab@gmail.com">Support</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-pill">Liquid Glass Start Page &middot; Chrome, Edge, Brave &amp; Arc</div>
+      <h1>Your calm, fast, customizable New Tab space.</h1>
+      <p class="hero-sub">
+        Ethereal replaces the blank Chromium New Tab with Liquid Glass folders, 25 curated color palettes in Light &amp; Dark mode, adaptive wallpaper tinting, and a local-first privacy architecture.
+      </p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn-primary">Beyond Lifetime &mdash; &#8377;145 / $2.99</a>
+        <a href="privacy.html" class="btn-secondary">Read Privacy Policy</a>
+      </div>
+    </header>
+
+    <section id="features">
+      <div class="grid-3">
+        <article class="card">
+          <h3>Draggable Liquid Glass Dock</h3>
+          <p>Organize unlimited website shortcuts into multi-page carousels and clean expandable folders with crisp vector &amp; favicon icons.</p>
+        </article>
+        <article class="card">
+          <h3>Themes &amp; Adaptive Accent</h3>
+          <p>Choose from 25 color themes with full Light, Dark, and System modes — or automatically extract balanced UI colors from your local wallpaper.</p>
+        </article>
+        <article class="card">
+          <h3>Local-First &amp; Private</h3>
+          <p>Shortcuts, custom images, live videos, and settings stay strictly on your computer in browser storage with one-click JSON export and restore.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">Simple, Lifetime Pricing</h2>
+      <p class="section-sub">
+        Use Ethereal free forever without an account, or unlock <strong>Beyond</strong> with a single one-time payment &mdash; no subscriptions.
+      </p>
+
+      <div class="plans">
+        <div class="plan-card">
+          <h3 class="plan-name">Free</h3>
+          <div class="plan-price">&#8377;0 / $0</div>
+          <div class="plan-note">Included forever &middot; No login required</div>
+          <ul class="plan-list">
+            <li>25 color themes + Light, Dark &amp; System modes</li>
+            <li>Custom local photo wallpapers</li>
+            <li>Wallpaper dimming &amp; focal framing controls</li>
+            <li>Adaptive Theme Tinting from your wallpaper</li>
+            <li>Unlimited dock shortcuts &amp; folders</li>
+            <li>12 &amp; 24-hour clock + daily quotes &amp; anti-jokes</li>
+            <li>6 selectable search engines &amp; local JSON backups</li>
+          </ul>
+        </div>
+
+        <div class="plan-card plan-beyond">
+          <h3 class="plan-name">Beyond</h3>
+          <div class="plan-price">&#8377;145 <span style="font-size:16px;font-weight:500;color:var(--text-muted)">(India)</span> &middot; $2.99 <span style="font-size:16px;font-weight:500;color:var(--text-muted)">(Global)</span></div>
+          <div class="plan-note">One-time payment &middot; Unlocks all current &amp; future themes for life</div>
+          <ul class="plan-list">
+            <li>Everything in Free</li>
+            <li>All current &amp; future Special Edition themes for life</li>
+            <li>Custom live video wallpapers (`.mp4` / `.webm` with auto tab pause)</li>
+            <li>Wallpaper rotation collections (every tab, hourly, daily, weekly)</li>
+            <li>Backdrop blur slider &amp; film grain overlay</li>
+            <li>Black &amp; White edge vignette controls</li>
+            <li>Optional Google Sign-In license restore across your browsers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-box">
+      <h2>Support, Billing &amp; Refund Policy</h2>
+      <p>
+        <strong>Payments &amp; Receipts:</strong> Checkout and receipts for Ethereal Beyond are handled securely by Dodo Payments. Once confirmed, your Google account unlocks Beyond automatically for life across all current and future themes.
+      </p>
+      <p>
+        <strong>Refunds &amp; Contact:</strong> If you experience any billing or activation issue, email <a href="mailto:etherealnewtab@gmail.com">etherealnewtab@gmail.com</a> within 7 days of purchase with your receipt email and we will help resolve or refund your order promptly.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span>Ethereal New Tab v1.0 &middot; Built by Vansh</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:etherealnewtab@gmail.com">etherealnewtab@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy â€” Ethereal New Tab</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-top: #12091c;
+      --bg-bot: #07040b;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(213, 154, 255, 0.24);
+      --text-main: #f6eaff;
+      --text-muted: #cbb4df;
+      --accent: #e5b3ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #2b1444 0%, var(--bg-top) 40%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 40px 20px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 36px 40px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(20px);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: #eadbf6;
+    }
+
+    ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      color: #eadbf6;
+      font-size: 14.5px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 24px 20px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <img class="logo" src="favicon.png" alt="Ethereal New Tab Logo" />
+      <div>
+        <h1>Privacy Policy â€” Ethereal New Tab</h1>
+        <p class="subtitle">Last updated: December 13, 2026 &middot; Version 1.0 &middot; Built by Vansh</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Overview &amp; Local-First Design</h2>
+      <p>
+        Ethereal New Tab (&ldquo;Ethereal&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) is a customizable Chromium New Tab replacement extension designed around a <strong>local-first, privacy-first</strong> architecture. You can use all core features of Ethereal without creating an account, signing in, or sending personal dashboard content to any server.
+      </p>
+      <p>
+        We do <strong>not</strong> sell, rent, trade, or share personal data with advertisers, data brokers, or third-party analytics trackers. Ethereal does not inject ads, telemetry beacons, or browsing-history trackers into any webpage.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Data Stored Locally on Your Device</h2>
+      <p>
+        Everything required to personalize your New Tab experience is stored locally inside your browser using <code>localStorage</code>, <code>chrome.storage.local</code>, and <code>IndexedDB</code>:
+      </p>
+      <ul>
+        <li><strong>Profile &amp; Interface Preferences:</strong> Your display name, clock format (12h/24h), chosen search engine, theme selection, light/dark/system mode, adaptive accent settings, and daily quote/anti-joke preferences.</li>
+        <li><strong>Dock Shortcuts &amp; Folders:</strong> Your custom dock URLs, titles, icons, folders, and layout arrangement.</li>
+        <li><strong>Custom Wallpapers &amp; Media:</strong> Uploaded local photos, live videos, and rotation collections stay strictly inside your browser&rsquo;s <code>IndexedDB</code> and are never uploaded to our servers.</li>
+        <li><strong>Manual JSON Backups:</strong> When you click <em>Export Settings</em>, Ethereal generates a local JSON backup file saved directly to your computer. Importing or resetting only modifies local browser storage.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Optional Google Sign-In &amp; Cloud Entitlement</h2>
+      <p>
+        Signing in with Google is <strong>completely optional</strong> and is only required if you choose to purchase or restore <strong>Ethereal Beyond</strong> across devices.
+      </p>
+      <ul>
+        <li><strong>Authentication Flow:</strong> Sign-in uses Chromium&rsquo;s <code>chrome.identity.launchWebAuthFlow</code> with OAuth 2.0 PKCE and requests only minimal identity scopes (<code>openid</code>, <code>email</code>, <code>profile</code>).</li>
+        <li><strong>What We Store:</strong> When you sign in, our authentication backend (hosted on Cloudflare Workers + Cloudflare D1) stores only your Google subject ID (<code>google_sub</code>), email address, display name, avatar URL, approximate region hint (India vs. Global for regional pricing), Beyond unlock tier (<code>free</code> or <code>beyond</code>), and purchase confirmation status.</li>
+        <li><strong>No Synced Surveillance:</strong> We never collect or sync your browser history, open tabs, search queries, dock shortcuts, uploaded wallpapers, or activity outside Ethereal.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Payments &amp; Billing (Dodo Payments)</h2>
+      <p>
+        Ethereal Beyond is available via a <strong>one-time lifetime payment</strong> (&#8377;145 INR in India / $2.99 USD elsewhere), which unlocks all current and future themes and Beyond features for life.
+      </p>
+      <ul>
+        <li>All payment checkout flows, tax/compliance handling, receipts, and payment methods are processed securely by <strong>Dodo Payments</strong>.</li>
+        <li>Ethereal never receives, processes, or stores your credit/debit card numbers, UPI details, or banking credentials.</li>
+        <li>Dodo Payments notifies our server via cryptographically signed webhooks (including transaction/session IDs, currency, status, and customer email/user ID) solely to activate your lifetime Beyond entitlement or process refunds.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. External Network Requests &amp; Permissions</h2>
+      <p>Ethereal uses only minimal browser permissions strictly for its New Tab functionality:</p>
+      <ul>
+        <li><strong><code>chrome_url_overrides</code> (New Tab):</strong> Replaces the default New Tab page with Ethereal.</li>
+        <li><strong><code>storage</code>:</strong> Persists local preferences and optional signed-in Beyond session state cleanly.</li>
+        <li><strong><code>identity</code>:</strong> Enables optional Google Sign-In via <code>launchWebAuthFlow</code> when clicked by the user.</li>
+        <li><strong>Host access (<code>https://*.workers.dev/*</code>):</strong> Communicates exclusively with our Cloudflare Worker endpoint when you sign in, check Beyond status, or initiate checkout.</li>
+        <li><strong>Shortcut Favicons &amp; Fonts:</strong> To display crisp shortcut icons and typography, your browser may request icons from Google Favicon service / Apple App Store lookup / CDN icon hosts or load fonts from Google Fonts. When you submit a search in the search bar, your query is sent directly to the search engine you selected (Google, DuckDuckGo, Brave, Bing, Perplexity, or YouTube).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Google API Services User Data Policy</h2>
+      <p>
+        Ethereal New Tab&rsquo;s use and transfer to any other app of information received from Google APIs strictly adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Data Retention, Deletion &amp; Your Choices</h2>
+      <ul>
+        <li><strong>Local Data:</strong> You can wipe all local preferences, custom shortcuts, and cached wallpapers anytime using <em>Backup &rarr; Reset to Default</em>, or by uninstalling Ethereal from your browser.</li>
+        <li><strong>Account &amp; Server Data Deletion:</strong> If you signed in with Google and would like your account record removed from our Cloudflare D1 database, email <a href="mailto:etherealnewtab@gmail.com">etherealnewtab@gmail.com</a> from your Google account email address. Note that deleting an active Beyond record permanently removes cloud license restoration for that purchase unless re-verified via receipt.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        If we update this Privacy Policy to reflect new features or legal requirements, we will update the &ldquo;Last updated&rdquo; date above and include the updated policy inside new releases of Ethereal New Tab.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Contact &amp; Support</h2>
+      <p>
+        Questions, privacy requests, or feedback? Contact us anytime at
+        <a href="mailto:etherealnewtab@gmail.com?subject=Ethereal%20New%20Tab%20Privacy%20%26%20Support">etherealnewtab@gmail.com</a>.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span>Ethereal New Tab v1.0 &middot; Built by Vansh</span>
+      <a href="mailto:etherealnewtab@gmail.com">etherealnewtab@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>
+
