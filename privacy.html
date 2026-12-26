@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy &mdash; Ethereal New Tab</title>
+  <title>Privacy Policy | Ethereal New Tab</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <style>
     :root {
@@ -139,8 +139,8 @@
     <header class="header">
       <img class="logo" src="favicon.png" alt="Ethereal New Tab Logo" />
       <div>
-        <h1>Privacy Policy &mdash; Ethereal New Tab</h1>
-        <p class="subtitle">Last updated: December 24, 2026 &middot; Version 1.0 &middot; Built by Vansh</p>
+        <h1>Privacy Policy: Ethereal New Tab</h1>
+        <p class="subtitle">Last updated: December 26, 2026 &middot; Version 1.0 &middot; Built by Vansh</p>
       </div>
     </header>
 
@@ -198,7 +198,8 @@
         <li><strong><code>chrome_url_overrides</code> (New Tab):</strong> Replaces the default New Tab page with Ethereal.</li>
         <li><strong><code>storage</code>:</strong> Persists local preferences and optional signed-in Beyond session state cleanly.</li>
         <li><strong><code>identity</code>:</strong> Enables optional Google Sign-In via <code>launchWebAuthFlow</code> when clicked by the user.</li>
-        <li><strong>Host access (<code>https://*.workers.dev/*</code>):</strong> Communicates exclusively with our Cloudflare Worker endpoint when you sign in, check Beyond status, or initiate checkout.</li>
+        <li><strong><code>bookmarks</code> (optional):</strong> Requested only when you click <em>Import bookmarks</em> during setup or in Settings &rarr; Backup. Reads bookmark titles and URLs locally so you can choose which bookmarks to place on your dock; bookmark data is never uploaded or transmitted.</li>
+        <li><strong>Host access (<code>https://ethereal-newtab-api.etherealnewtab.workers.dev/*</code>):</strong> Communicates exclusively with our Cloudflare Worker endpoint when you sign in, check Beyond status, or initiate checkout.</li>
         <li><strong>Shortcut Favicons &amp; Fonts:</strong> To display crisp shortcut icons and typography, your browser may request icons from Google Favicon service / Apple App Store lookup / CDN icon hosts or load fonts from Google Fonts. When you submit a search in the search bar, your query is sent directly to the search engine you selected (Google, DuckDuckGo, Brave, Bing, Perplexity, or YouTube).</li>
       </ul>
     </section>
